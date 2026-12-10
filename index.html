@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogesh Patel portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a senior PHP developer working with Laravel, WordPress, WooCommerce, Magento 2, Craft CMS and HubSpot CRM integrations. Visitors scroll through selected client projects grouped by platform, a skills overview, work experience and contact links. It looks like a clean editorial page with a red accent and drawn browser-window previews. Also called a developer CV site or freelancer profile page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a hiring manager or client deciding in a minute
+   IDEA a printed agency case-study sheet, platforms as browser windows
+   PICTURE four drawn browser windows, one per platform he builds on
+   COLOUR white ground, ink #121212, red #e3120b accent, slate #2e6f8e, pale panels #e3ecf0
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT title across the top, windows full width beneath, figures in one ruled row; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#4a5560,#a9b6bf);--red:light-dark(#e3120b,#ff4a3d);--slate:light-dark(#2e6f8e,#7fb6d1);--pale:light-dark(#e3ecf0,#18252c);--rule:light-dark(#d5dde2,#2a3a43);--card:light-dark(#ffffff,#13212a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.tab{width:14px;height:22px;background:var(--red)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;color:var(--mute)}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--pale);outline:none}
+.nav a.hire{background:var(--red);color:#fff}
+@media(max-width:600px){.nav a:not(.hire){display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="tab"></span>Yogesh Patel</a>
+  <nav class="nav">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="hire" href="#contact">Hire me</a>
+  </nav>
+</div></header>
+
+<style>
+.hero h1{font-size:clamp(34px,5.2vw,56px);max-width:17ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch;margin:18px 0 0}
+.heroTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.who{font-weight:600;color:var(--red);margin:0 0 14px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+.btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+@media(max-width:860px){.heroTop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div class="heroTop">
+    <div>
+      <p class="who">Senior PHP Developer · Ahmedabad, India</p>
+      <h1>I build and look after Laravel, WordPress, Magento and Craft CMS sites.</h1>
+      <p class="lede">10+ years of PHP work for UK and Australian clients: school websites, e-commerce stores, booking systems and service businesses. I also connect HubSpot CRM to ERPs and websites. I write the code, handle upgrades and security, and lead teams of 4–6 developers.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.windows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);padding-bottom:clamp(28px,4vw,56px)}
+.win{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;box-shadow:0 10px 0 -4px var(--pale);transform:translateY(0);transition:transform .25s}
+.win:hover{transform:translateY(-6px)}
+.bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:var(--pale);font-size:12px;color:var(--mute)}
+.bar i{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none}
+.bar span{margin-left:6px;background:var(--bg);border-radius:4px;padding:1px 8px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr{height:190px;padding:10px;display:grid;gap:7px;align-content:start}
+.b{background:var(--pale);border-radius:3px}
+.b.r{background:var(--red)}.b.s{background:var(--slate)}.b.k{background:var(--ink);opacity:.85}
+.row{display:grid;gap:7px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-top:1px solid var(--rule);font-size:14px}
+.lab b{font-weight:600}.lab em{font-style:normal;color:var(--mute);font-size:13px}
+@media(max-width:900px){.windows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.scr{height:140px}}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap windows" aria-label="Platforms I work on">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>school.vic.edu.au</span></div>
+    <div class="scr">
+      <div class="row" style="grid-template-columns:1fr 3fr"><div class="b k" style="height:10px"></div><div class="b" style="height:10px"></div></div>
+      <div class="b s" style="height:64px"></div>
+      <div class="row" style="grid-template-columns:repeat(3,1fr)"><div class="b" style="height:44px"></div><div class="b" style="height:44px"></div><div class="b r" style="height:44px"></div></div>
+      <div class="b" style="height:8px;width:70%"></div><div class="b" style="height:8px;width:50%"></div>
+    </div>
+    <div class="lab"><b>Craft CMS</b><em>3, 4 &amp; 5</em></div></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>app / dashboard</span></div>
+    <div class="scr" style="grid-template-columns:1fr 3fr">
+      <div class="row"><div class="b k" style="height:12px"></div><div class="b" style="height:8px"></div><div class="b" style="height:8px"></div><div class="b r" style="height:8px"></div><div class="b" style="height:8px"></div></div>
+      <div class="row">
+        <div class="row" style="grid-template-columns:repeat(3,1fr)"><div class="b" style="height:26px"></div><div class="b" style="height:26px"></div><div class="b" style="height:26px"></div></div>
+        <div style="display:flex;align-items:flex-end;gap:5px;height:72px"><div class="b s" style="flex:1;height:40%"></div><div class="b s" style="flex:1;height:65%"></div><div class="b s" style="flex:1;height:50%"></div><div class="b s" style="flex:1;height:85%"></div><div class="b r" style="flex:1;height:100%"></div></div>
+        <div class="b" style="height:8px"></div><div class="b" style="height:8px;width:80%"></div>
+      </div>
+    </div>
+    <div class="lab"><b>Laravel</b><em>apps &amp; APIs</em></div></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>business.co.uk</span></div>
+    <div class="scr">
+      <div class="row" style="grid-template-columns:1fr 2fr 1fr"><div class="b k" style="height:10px"></div><div></div><div class="b r" style="height:10px"></div></div>
+      <div class="row" style="grid-template-columns:3fr 2fr;align-items:center"><div class="row"><div class="b k" style="height:14px"></div><div class="b k" style="height:14px;width:70%"></div><div class="b" style="height:8px;width:90%"></div><div class="b r" style="height:14px;width:45%"></div></div><div class="b s" style="height:78px;border-radius:40px 40px 4px 4px"></div></div>
+      <div class="row" style="grid-template-columns:repeat(4,1fr)"><div class="b" style="height:30px"></div><div class="b" style="height:30px"></div><div class="b" style="height:30px"></div><div class="b" style="height:30px"></div></div>
+    </div>
+    <div class="lab"><b>WordPress</b><em>&amp; WooCommerce</em></div></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>shop / catalog</span></div>
+    <div class="scr">
+      <div class="row" style="grid-template-columns:1fr 2fr 1fr"><div class="b k" style="height:10px"></div><div class="b" style="height:10px"></div><div class="b s" style="height:10px"></div></div>
+      <div class="row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="row"><div class="b" style="height:50px"></div><div class="b" style="height:6px"></div><div class="b r" style="height:6px;width:50%"></div></div>
+        <div class="row"><div class="b s" style="height:50px"></div><div class="b" style="height:6px"></div><div class="b r" style="height:6px;width:50%"></div></div>
+        <div class="row"><div class="b" style="height:50px"></div><div class="b" style="height:6px"></div><div class="b r" style="height:6px;width:50%"></div></div>
+        <div class="row"><div class="b s" style="height:50px"></div><div class="b" style="height:6px"></div><div class="b r" style="height:6px;width:50%"></div></div>
+        <div class="row"><div class="b" style="height:50px"></div><div class="b" style="height:6px"></div><div class="b r" style="height:6px;width:50%"></div></div>
+        <div class="row"><div class="b s" style="height:50px"></div><div class="b" style="height:6px"></div><div class="b r" style="height:6px;width:50%"></div></div>
+      </div>
+    </div>
+    <div class="lab"><b>Magento 2</b><em>e-commerce</em></div></div>
+</div></div>
+
+<style>
+.figs{background:var(--pale)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0}
+.fig1{padding:18px 20px;border-left:1px solid var(--rule)}
+.fig1:first-child{border-left:0}
+.fig1 strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(32px,3.6vw,44px);line-height:1;color:var(--ink)}
+.fig1:first-child strong{color:var(--red)}
+.fig1 span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.fig1{border-left:0;border-top:1px solid var(--rule)}.fig1:first-child{border-top:0}}
+</style>
+<section class="band figs" style="padding-block:clamp(20px,3vw,36px)"><div class="wrap" id="figs"></div></section>
+
+<style>
+.sec h2{font-size:clamp(30px,3.6vw,42px)}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:28px}
+.sechead p{margin:0;color:var(--mute)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--slate)}
+.tag.wp{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;border:1px solid var(--rule);border-radius:4px;padding:1px 7px;color:var(--mute)}
+.link{font-weight:600;font-size:15px;text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:760px){.sechead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="work"><div class="wrap">
+  <div class="sechead">
+    <h2>Selected work</h2>
+    <p>Sites I built, upgraded or maintain. Some were delivered through agencies (isev, Abbacus Technologies) for their clients.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects by platform"></div>
+  <div class="grid" id="projects"></div>
+  <p class="note">Live links open the client's current site, which may have changed since my work on it.</p>
+</div></section>
+
+<style>
+.skills{background:var(--pale)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.skc{background:var(--card);border-radius:10px;padding:20px;border:1px solid var(--rule)}
+.skc h3{font-size:20px;margin-bottom:10px}
+.skc ul{margin:0;padding:0;list-style:none}
+.skc li{padding:6px 0;border-top:1px solid var(--rule);font-size:15px}
+.skc li:first-child{border-top:0}
+</style>
+<section class="band sec skills" id="skills"><div class="wrap">
+  <div class="sechead"><h2>Skills</h2><p>Strongest on the backend: CMS builds, custom plugins and modules, integrations, upgrades and performance work.</p></div>
+  <div class="sk" id="skillGrid"></div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:0;border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.job .when{font-weight:600}
+.job .when small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.job h3{font-size:22px;margin-bottom:6px}
+.job ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+.job li{margin:4px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:36px}
+.how div{border-left:3px solid var(--red);padding:4px 0 4px 16px}
+.how b{display:block;margin-bottom:4px}
+.how p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band sec" id="experience"><div class="wrap">
+  <div class="sechead"><h2>Experience</h2><p>A full-time agency role alongside 10 years of freelance work from home, mostly for UK and Australian clients.</p></div>
+  <div class="tl">
+    <div class="job"><div class="when">Abbacus Technologies<small>Current · full-time</small></div><div>
+      <h3>Senior PHP developer and team lead</h3>
+      <ul>
+        <li>Work across 50+ WordPress sites, 10+ Laravel projects, 10+ Magento 2 stores and 20+ Craft CMS sites.</li>
+        <li>Lead 4–6 junior developers while staying hands-on with code.</li>
+        <li>Craft CMS upgrades to version 5 for a multi-school platform in Australia.</li>
+      </ul></div></div>
+    <div class="job"><div class="when">Freelance<small>Last 10 years · from home</small></div><div>
+      <h3>Freelance PHP developer</h3>
+      <ul>
+        <li>Monthly retainer for patching, support and upgrades across about 50 Craft CMS sites.</li>
+        <li>Ongoing maintenance and security updates for about 20 WordPress sites.</li>
+        <li>Core PHP booking and admin systems for UK airport transfer and chauffeur businesses.</li>
+        <li>Laravel, WordPress and Magento builds for direct clients.</li>
+      </ul></div></div>
+  </div>
+  <div class="how">
+    <div><b>Clear written updates</b><p>I work async over email and chat, so every decision and change is written down.</p></div>
+    <div><b>UK and AU time zones</b><p>Years of working with UK and Australian teams and their school terms and release windows.</p></div>
+    <div><b>Safe upgrades</b><p>Staging first, backups, then production, for CMS, plugin and PHP version upgrades.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(32px,4vw,48px);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.contact p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));max-width:46ch}
+.clist{display:grid;gap:10px}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));border-radius:8px}
+.ci span{font-size:14px;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.ci a{color:var(--bg);font-weight:600;overflow-wrap:anywhere;text-underline-offset:3px}
+.copy{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:6px;border:0;background:var(--red);color:#fff;cursor:pointer;font-weight:600}
+.copy:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
+.ci a.wa{display:inline-flex;align-items:center;min-height:44px;background:#1f9e55;color:#fff;text-decoration:none}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Have a site to build, fix or upgrade?</h2>
+    <p>Alongside my full-time role, I take on freelance projects and ongoing maintenance. Email works best; I usually reply within a working day.</p>
+  </div>
+  <div class="clist">
+    <div class="ci"><div><span>Email</span><br><a href="mailto:yogesh.patel3694@gmail.com">yogesh.patel3694@gmail.com</a></div><button class="copy" id="copyGmail" type="button" data-v="yogesh.patel3694@gmail.com">Copy</button></div>    <div class="ci"><div><span>Phone / WhatsApp</span><br><a href="tel:+917567113969" style="white-space:nowrap">+91 75671 13969</a></div><a class="copy wa" href="https://wa.me/917567113969" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    <div class="ci"><div><span>LinkedIn</span><br><a href="https://www.linkedin.com/in/yogesh-patel-93842abb/">linkedin.com/in/yogesh-patel-93842abb</a></div></div>
+    <div class="ci"><div><span>GitHub</span><br><a href="https://github.com/yogesh3694">github.com/yogesh3694</a></div></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© Yogesh Patel</span><span>Laravel · WordPress · WooCommerce · Magento 2 · Craft CMS · HubSpot</span></div></footer>
+
+<script>
+{
+const figs=[["10+","years of PHP development"],["50+","WordPress sites maintained"],["20+","Craft CMS sites at agency"],["10+","Laravel projects"],["10+","Magento 2 stores"]];
+document.getElementById('figs').innerHTML=figs.map(f=>`<div class="fig1"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+
+const P=[
+ {p:"WordPress",t:"Rhino Rank",d:"Marketing website for a UK link-building and SEO outreach service.",u:"https://rhinorank.io",l:"rhinorank.io",c:["WordPress","Custom theme","isev"]},
+ {p:"WordPress",t:"Hoo Zoo & Dinosaur World",d:"Website for a family zoo and dinosaur attraction in Shropshire.",u:"https://hoo-zoo.com",l:"hoo-zoo.com",c:["WordPress","Custom theme","isev"]},
+ {p:"WordPress",t:"RH Academy of Training",d:"Website for a UK training academy and its courses.",u:"https://rhtraining.co.uk",l:"rhtraining.co.uk",c:["WordPress","isev"]},
+ {p:"WordPress",t:"Storagely",d:"Bespoke WordPress site for a new self-storage brand, built for front-end speed.",u:"https://www.isev.co.uk/?p=4253",l:"isev case study",c:["WordPress","Performance","isev"]},
+ {p:"WordPress",t:"Cartwrights Waste Disposal",d:"Website for a Telford skip hire and waste management company.",c:["WordPress","isev"]},
+ {p:"Craft CMS",t:"The Geelong College",d:"Craft CMS work on a multi-school platform, including upgrades to Craft 5.",c:["Craft CMS 5","Upgrades","Australia"]},
+ {p:"Craft CMS",t:"Buckley Park College",d:"Craft CMS support, including a Formie Expression of Interest form fix.",c:["Craft CMS","Formie","Australia"]},
+ {p:"Craft CMS",t:"St Joseph's College Geelong",d:"Ongoing Craft CMS development and maintenance for a school website.",c:["Craft CMS","Australia"]},
+ {p:"Craft CMS",t:"The Southport School",d:"Craft CMS site work for a Queensland school.",c:["Craft CMS","Australia"]},
+ {p:"Laravel",t:"MyCompass",d:"Educational platform: fixed N+1 queries, added indexes and cleared 504 timeouts.",u:"https://mycompasstoday.com",l:"mycompasstoday.com",c:["Laravel","MySQL","Performance"]},
+ {p:"Laravel",t:"Flat maintenance system",d:"Society maintenance app with PDF bills and WhatsApp notifications.",c:["Laravel","DomPDF","WhatsApp API"]},
+ {p:"Laravel",t:"Stemverse",d:"Laravel web app hosted on Azure App Service.",c:["Laravel","Azure"]},
+ {p:"Magento 2",t:"SGS Shop",d:"Magento 2 employee store: homepage and admin content work.",c:["Magento 2","E-commerce"]},
+ {p:"Core PHP",t:"Stansted Travel Services",d:"Booking and admin system behind a group of UK taxi and chauffeur sites.",c:["Core PHP","MySQL","Bookings"]},
+ {p:"Core PHP",t:"Airport Transfers UK",d:"Integrated a white-label Mozio booking widget into the client's site.",c:["PHP","API integration"]},
+ {p:"HubSpot",t:"Business Central 365 to HubSpot sync",d:"For a US jewellery brand: sales orders, invoices, shipments, refunds, purchase orders, customers and 9,000+ products synced into HubSpot deals and records, with incremental syncs and no duplicates.",c:["HubSpot","Skyvia","BC 365 API"]},
+ {p:"HubSpot",t:"Ticket pipelines and workflows",d:"Order-inquiry, design and factory production ticket pipelines: parent/child tickets, automatic Google Drive folders, owner assignment and customer data kept away from factory users.",c:["HubSpot Service Hub","Workflows","Google Drive"]},
+ {p:"HubSpot",t:"Ticket to ERP order app",d:"Custom Laravel app that turns an approved HubSpot ticket into a Business Central sales order through the BC API.",c:["Laravel","HubSpot API","BC 365 API"]},
+ {p:"HubSpot",t:"Help Desk, surveys and tracking",d:"WhatsApp and email Help Desk channels, CSAT and NPS surveys, an abandoned-cart pipeline and Magento form capture with UTM and GCLID tracking.",c:["HubSpot","Magento 2","Marketing"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cats=["All",...new Set(P.map(x=>x.p))];
+let cur="All";
+try{const s=localStorage.getItem('yp-filter');if(cats.includes(s))cur=s}catch(e){}
+const fEl=document.getElementById('filters'),pEl=document.getElementById('projects');
+const render=()=>{
+  fEl.innerHTML=cats.map(c=>`<button type="button" id="f-${c.replace(/\W/g,'')}" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)} <span style="opacity:.6">${c==="All"?P.length:P.filter(x=>x.p===c).length}</span></button>`).join('');
+  pEl.innerHTML=P.filter(x=>cur==="All"||x.p===cur).map(x=>`<article class="card"><span class="tag ${x.p==="WordPress"?"wp":""}">${esc(x.p)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.u?`<a class="link" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:""}<div class="chips">${x.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div></article>`).join('');
+};
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('yp-filter',cur)}catch(err){}render()});
+render();
+
+const S=[
+ ["Backend",["PHP 7 & 8, OOP, Composer","Laravel: Eloquent, queues, REST APIs","MySQL: query tuning, indexing","Core PHP booking and admin systems"]],
+ ["CMS & e-commerce",["Craft CMS 3, 4 & 5, Twig, Formie","WordPress custom themes & plugins","WooCommerce and Elementor","Magento 2 modules and content"]],
+ ["HubSpot CRM",["Deals, tickets and custom pipelines","Workflows and automation","ERP sync with Skyvia and the HubSpot API","Help Desk, surveys and form tracking"]],
+ ["Integrations & cloud",["Third-party APIs and widgets","Dynamics 365 Business Central API","WhatsApp API and Mozio booking widget","AWS: S3, CloudFront, EC2, RDS, CodeDeploy · Azure"]],
+ ["Frontend & tools",["HTML, CSS, JavaScript, jQuery","React and TypeScript (learning)","Git and GitHub","Staging-first deployments"]]
+];
+document.getElementById('skillGrid').innerHTML=S.map(s=>`<div class="skc"><h3>${esc(s[0])}</h3><ul>${s[1].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+
+document.querySelectorAll('.copy[data-v]').forEach(cb=>cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cb.dataset.v);cb.textContent='Copied'}catch(e){cb.textContent='Select to copy'}setTimeout(()=>{cb.textContent='Copy'},2200)}));
+}
+</script>
+</body>
+</html>
